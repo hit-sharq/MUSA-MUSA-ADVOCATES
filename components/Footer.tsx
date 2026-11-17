@@ -135,18 +135,31 @@ export default function Footer() {
                 { href: "/about", label: "About Us" },
                 { href: "/practice-areas", label: "Practice Areas" },
                 { href: "/team", label: "Our Team" },
-                { href: "/blog", label: "Legal Insights" },
-                { href: "/careers", label: "Careers" },
+                 { href: "/blog", label: "Legal Insights" },
+                 { href: "https://blog.musadvocates.co.ke/", label: "Our New Blog", external: true },
+                 { href: "/careers", label: "Careers" },
                 { href: "/contact", label: "Contact Us" },
-              ].map((link) => (
+               ].map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-white/70 hover:text-white transition-colors flex items-center gap-2 group uppercase text-sm tracking-wide"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-brand/50 group-hover:bg-brand transition-colors" />
-                    {link.label}
-                  </Link>
+                  {link.external ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white/70 hover:text-white transition-colors flex items-center gap-2 group uppercase text-sm tracking-wide"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-brand/50 group-hover:bg-brand transition-colors" />
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className="text-white/70 hover:text-white transition-colors flex items-center gap-2 group uppercase text-sm tracking-wide"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-brand/50 group-hover:bg-brand transition-colors" />
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

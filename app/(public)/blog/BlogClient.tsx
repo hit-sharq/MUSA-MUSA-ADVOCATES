@@ -99,9 +99,21 @@ export default function BlogClient({ posts }: BlogClientProps) {
               Expert <span className="highlight">Legal Insights</span> & Updates
             </h1>
 
-            <p>
-              Stay informed with our latest legal insights, case studies, and updates on important legal developments that may affect you.
-            </p>
+             <p>
+               Stay informed with our latest legal insights, case studies, and updates on important legal developments that may affect you.
+             </p>
+
+             <div className="mt-6">
+               <a
+                 href="https://blog.musadvocates.co.ke/"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold transition-colors border border-white/20"
+               >
+                 Visit Our New Blog
+                 <ArrowRight className="w-4 h-4" />
+               </a>
+             </div>
 
             <div className="blog-hero-stats">
               <div className="blog-hero-stat">
