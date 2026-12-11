@@ -89,6 +89,10 @@ export default function Footer() {
                 <MapPin className="w-4 h-4 text-brand" />
                 <span>6076 Rhapta Road, Nairobi</span>
               </div>
+              <div className="flex items-center gap-3 text-white/70 text-sm">
+                <MapPin className="w-4 h-4 text-brand" />
+                <span>Gate B99, Opposite St.Jude Chapel, Westlands, Nairobi</span>
+              </div>
             </div>
           </div>
 
