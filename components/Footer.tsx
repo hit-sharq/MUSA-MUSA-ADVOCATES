@@ -1,8 +1,6 @@
-"use client"
-
 import Link from "next/link"
-import { useEffect, useState } from "react"
 import { Shield, Phone, Mail, MapPin, Facebook, Twitter, Linkedin, Instagram, ArrowRight, MessageCircle } from "lucide-react"
+import { prisma } from "@/lib/prisma"
 
 interface PracticeArea {
   id: string
@@ -10,25 +8,11 @@ interface PracticeArea {
   title: string
 }
 
-export default function Footer() {
-  const [practiceAreas, setPracticeAreas] = useState<PracticeArea[]>([])
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    fetchPracticeAreas()
-  }, [])
-
-  const fetchPracticeAreas = async () => {
-    try {
-      const response = await fetch("/api/practice-areas")
-      const data = await response.json()
-      setPracticeAreas(data.slice(0, 5))
-    } catch (error) {
-      console.error("Error fetching practice areas:", error)
-    } finally {
-      setLoading(false)
-    }
-  }
+export default async function Footer() {
+  const practiceAreas: PracticeArea[] = (await prisma.practiceArea.findMany({
+    orderBy: { order: "asc" },
+    take: 5,
+  })) as PracticeArea[]
 
   return (
     <footer className="relative bg-gradient-to-b from-navy to-navy-800 pt-20 pb-8 overflow-hidden">
@@ -99,13 +83,7 @@ export default function Footer() {
           {/* Practice Areas */}
           <div>
             <h4 className="text-lg font-bold text-brand mb-6 uppercase tracking-wider">Practice Areas</h4>
-            {loading ? (
-              <div className="space-y-2">
-                {[...Array(5)].map((_, i) => (
-                  <div key={i} className="h-5 bg-white/10 rounded animate-pulse" />
-                ))}
-              </div>
-            ) : (
+            {practiceAreas.length > 0 ? (
               <>
                 <ul className="space-y-3">
                   {practiceAreas.map((area) => (
@@ -128,7 +106,7 @@ export default function Footer() {
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </>
-            )}
+            ) : null}
           </div>
 
           {/* Quick Links */}
