@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { motion } from "framer-motion"
-import { Shield, Scale, Gavel, FileText, Users, Heart } from "lucide-react"
+import { Shield, Scale, Gavel, FileText, Users, Heart, ArrowRight } from "lucide-react"
 import TestimonialsSection from "@/components/TestimonialsSection"
 
 interface PracticeArea {
@@ -596,6 +596,56 @@ export default function HomePage() {
         </div>
 
         <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent" />
+      </section>
+
+      {/* WAR-ZONE INJURY CLAIMS */}
+      <section className="py-24 bg-navy">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
+          >
+            <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-brand/10 border border-brand/20 rounded-full mb-6">
+              <FileText className="w-4 h-4 text-brand-400" />
+              <span className="text-sm font-bold text-brand-400 uppercase tracking-wider">
+                War-Zone Injury Claims
+              </span>
+            </div>
+
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-5">
+              Defense Base Act Compensation — Kenya
+            </h2>
+
+            <p className="text-xl text-white/80 max-w-2xl mx-auto leading-relaxed">
+              We assist individuals who worked in war zones — Afghanistan, Iraq,
+              Kuwait, or African countries — supporting the U.S. military or its
+              contractors and sustained injury or illness as a consequence. We help
+              Kenyan claimants gather the required documents — passport, employment
+              contract, payslips, certificates, personal statement, and medical
+              reports stating the cause of injury — so their compensation claims can
+              be presented to U.S. partner attorneys.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-center mt-12"
+          >
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-brand text-navy font-bold rounded-xl hover:bg-brand/80 transition-all duration-300"
+            >
+              <span>Discuss a Claim</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </motion.div>
+        </div>
       </section>
 
       {/* TESTIMONIALS */}
