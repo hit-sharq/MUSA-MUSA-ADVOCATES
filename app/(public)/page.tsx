@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { motion } from "framer-motion"
-import { Shield, Scale, Gavel, FileText, Users, Heart } from "lucide-react"
+import { Shield, Scale, Gavel, FileText, Users, Heart, ArrowRight } from "lucide-react"
 import TestimonialsSection from "@/components/TestimonialsSection"
 
 interface PracticeArea {
@@ -596,6 +596,96 @@ export default function HomePage() {
         </div>
 
         <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent" />
+      </section>
+
+      {/* WAR-ZONE INJURY CLAIMS */}
+      <section className="py-24 bg-navy relative overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden">
+          <motion.div
+            className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand/5 rounded-full blur-3xl"
+            animate={{ x: [0, 40, 0], y: [0, -40, 0] }}
+            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.div
+            className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-white/5 rounded-full blur-3xl"
+            animate={{ x: [0, -40, 0], y: [0, 40, 0] }}
+            transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </div>
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
+          >
+            <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-brand/10 border border-brand/20 rounded-full mb-6">
+              <FileText className="w-4 h-4 text-brand-400" />
+              <span className="text-sm font-bold text-brand-400 uppercase tracking-wider">
+                War-Zone Injury Claims
+              </span>
+            </div>
+
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+              Defense Base Act Compensation — Kenya
+            </h2>
+
+            <p className="text-xl text-white/80 max-w-2xl mx-auto leading-relaxed">
+              We assist individuals who worked in war zones — Afghanistan, Iraq,
+              Kuwait, or African countries — supporting the U.S. military or its
+              contractors and sustained injury or illness as a consequence.
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 gap-6 mt-12">
+            {[
+              {
+                title: "Defense Base Act Claims",
+                desc:
+                  "Compensation for war-zone injury or illness sustained while supporting the U.S. military or its contractors.",
+              },
+              {
+                title: "Required Documents",
+                desc:
+                  "Passport, employment contract, payslips, certificates, personal statement, and medical reports stating cause of injury.",
+              },
+            ].map((item, index) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="bg-white/5 border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-colors duration-300"
+              >
+                <div className="flex items-start gap-4">
+                  <ArrowRight className="w-5 h-5 text-brand-400 shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
+                    <p className="text-white/60 leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="text-center mt-16"
+          >
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-3 px-10 py-5 bg-gradient-to-r from-brand to-brand-800 text-navy font-bold text-lg rounded-2xl shadow-lg hover:shadow-brand/50 hover:shadow-xl transition-all duration-300"
+            >
+              <span>Discuss a Claim</span>
+              <ArrowRight className="w-5 h-5" />
+            </Link>
+          </motion.div>
+        </div>
       </section>
 
       {/* TESTIMONIALS */}
