@@ -17,7 +17,6 @@ export async function GET() {
 
     return NextResponse.json({ isAdmin })
   } catch (error) {
-    console.error("[admin/check] error:", error)
     return NextResponse.json({ isAdmin: false })
   }
 }

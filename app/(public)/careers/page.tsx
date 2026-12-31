@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import CareersClient from "./CareersClient"
+import "./careers.css"
 
 export const metadata: Metadata = {
   title: "Careers | Musa & Musa Advocates - Join Our Legal Team",

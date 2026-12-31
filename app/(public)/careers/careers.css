@@ -1,0 +1,65 @@
+/* ==================== */
+/* CAREERS PAGE */
+/* ==================== */
+
+.section {
+  padding: 6rem 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--navy-default);
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.section-subtitle {
+  font-size: 1.15rem;
+  color: var(--navy-light);
+  line-height: 1.7;
+  max-width: 700px;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.spinner {
+  width: 3rem;
+  height: 3rem;
+  border: 3px solid rgba(189, 221, 252, 0.2);
+  border-top-color: #BDDDFC;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.rich-prose {
+  color: var(--rich-prose-fg);
+}
+
+.rich-prose p {
+  color: var(--rich-prose-fg);
+  margin-bottom: 1rem;
+}
+
+.rich-prose strong {
+  color: var(--rich-prose-fg);
+}
