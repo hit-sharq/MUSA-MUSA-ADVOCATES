@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Shield, Phone, Mail, MapPin, Facebook, Twitter, Linkedin, Instagram, ArrowRight, MessageCircle } from "lucide-react"
+import { Phone, Mail, MapPin, Facebook, Twitter, Linkedin, Instagram, ArrowRight, MessageCircle } from "lucide-react"
 import { prisma } from "@/lib/prisma"
 
 interface PracticeArea {
@@ -32,8 +32,8 @@ export default async function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-brand to-brand-800 flex items-center justify-center shadow-lg">
-                <Shield className="w-6 h-6 text-white" />
+              <div className="w-12 h-12 rounded-xl bg-white flex items-center justify-center shadow-lg">
+                <img src="/logo.png" alt="Musa & Musa Advocates" width="40" height="40" className="rounded-xl" />
               </div>
               <div>
                 <h3 className="text-xl font-bold text-white leading-none">Musa & Musa</h3>
