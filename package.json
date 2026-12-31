@@ -10,7 +10,7 @@
     "prisma:db-push": "prisma db push",
     "prisma:studio": "prisma studio",
     "postinstall": "prisma generate",
-    "prebuild": "prisma generate && prisma migrate deploy"
+    "prebuild": "prisma generate"
   },
   "dependencies": {
     "@clerk/nextjs": "latest",
