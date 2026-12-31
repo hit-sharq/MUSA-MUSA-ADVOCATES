@@ -1,6 +1,5 @@
 import Link from "next/link"
 import { prisma } from "@/lib/prisma"
-import { auth } from "@clerk/nextjs/server"
 
 async function getAdminStats() {
   const [blogCount, teamCount, galleryCount, practiceAreaCount, contactCount, testimonialCount] = await Promise.all([
@@ -24,9 +23,6 @@ async function getAdminStats() {
 
 export default async function AdminDashboard() {
   const stats = await getAdminStats()
-  const { userId } = await auth()
-  const adminIds = process.env.ADMIN_USER_IDS?.split(",") || []
-  const isAdminUser = adminIds.includes(userId || "")
 
   return (
     <div className="admin-main">
@@ -35,13 +31,6 @@ export default async function AdminDashboard() {
         <Link href="/" className="back-to-website">
           🌐 Back to Website
         </Link>
-      </div>
-
-      {/* TEMP DEBUG — remove after confirming userId matches ADMIN_USER_IDS */}
-      <div style={{ background: "#fff3cd", border: "1px solid #ffc107", color: "#856404", padding: "1rem", borderRadius: "8px", marginBottom: "2rem", fontFamily: "monospace", fontSize: "0.85rem" }}>
-        <div style={{ marginBottom: "0.5rem" }}><strong>Signed-in userId:</strong> {userId || "NOT SIGNED IN"}</div>
-        <div style={{ marginBottom: "0.5rem" }}><strong>ADMIN_USER_IDS:</strong> {adminIds.join(", ") || "(empty)"}</div>
-        <div><strong>Is admin:</strong> {isAdminUser ? "YES" : "NO — add your userId to ADMIN_USER_IDS on Vercel and redeploy"}</div>
       </div>
 
       <div className="admin-stats">
