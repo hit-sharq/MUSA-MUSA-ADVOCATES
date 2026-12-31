@@ -22,6 +22,8 @@ export default function Navbar() {
         .then((res) => res.json())
         .then((data) => setIsAdmin(data.isAdmin))
         .catch(() => setIsAdmin(false))
+    } else {
+      setIsAdmin(false)
     }
   }, [isSignedIn])
 
