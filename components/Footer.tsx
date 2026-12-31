@@ -204,7 +204,7 @@ export default async function Footer() {
                   rel="noopener noreferrer"
                   className="text-brand/80 hover:text-brand transition-colors"
                 >
-                  Lumyn Tech
+                  Lumyn Technologies
                 </a>
               </p>
             </div>
