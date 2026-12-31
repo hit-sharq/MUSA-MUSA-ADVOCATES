@@ -1,3 +1,4 @@
+import CurrentYear from "@/components/CurrentYear"
 import Link from "next/link"
 import { Phone, Mail, MapPin, Facebook, Twitter, Linkedin, Instagram, ArrowRight, MessageCircle } from "lucide-react"
 import { prisma } from "@/lib/prisma"
@@ -191,7 +192,7 @@ export default async function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="text-center md:text-left">
               <p className="text-white/60 text-sm">
-                © {new Date().getFullYear()} Musa & Musa Advocates. All rights reserved.
+                © <CurrentYear /> Musa & Musa Advocates. All rights reserved.
               </p>
               <p className="text-white/40 text-xs mt-1">
                 Licensed to practice law in Kenya | Subject to Law Society of Kenya regulations
