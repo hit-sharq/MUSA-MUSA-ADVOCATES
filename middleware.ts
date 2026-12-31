@@ -9,5 +9,5 @@ export default clerkMiddleware((auth, req) => {
 })
 
 export const config = {
-  matcher: ["/((?!api|.*\\..*|_next).*)", "/", "/api/admin"],
+  matcher: ["/((?!api|.*\\..*|_next).*)", "/", "/api/admin/:path*"],
 }
