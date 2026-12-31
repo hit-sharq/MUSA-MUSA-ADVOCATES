@@ -6,7 +6,7 @@ import { useUser, SignInButton, UserButton } from "@clerk/nextjs"
 import { usePathname } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import SearchBar from "./SearchBar"
-import { Menu, X, Shield, Home, Briefcase, Users, Image, FileText, Building2, Phone } from "lucide-react"
+import { Menu, X, Home, Briefcase, Users, Image, FileText, Building2, Phone } from "lucide-react"
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -75,8 +75,8 @@ export default function Navbar() {
         <nav className="flex items-center justify-between h-20 gap-8">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group flex-shrink-0">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand to-brand-800 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow duration-300">
-              <Shield className="w-5 h-5 text-navy" />
+            <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow duration-300">
+              <img src="/logo.png" alt="Musa & Musa Advocates" width="40" height="40" className="rounded-xl" />
             </div>
             <div className="flex flex-col">
               <span className="text-lg font-bold text-navy leading-none">
