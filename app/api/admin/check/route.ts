@@ -6,13 +6,13 @@ export async function GET() {
     const { userId } = await auth()
 
     if (!userId) {
-      return NextResponse.json({ isAdmin: false, userId: null })
+      return NextResponse.json({ isAdmin: false })
     }
 
     const adminIds = process.env.ADMIN_USER_IDS?.split(",") || []
     const isAdmin = adminIds.includes(userId)
 
-    return NextResponse.json({ isAdmin, userId })
+    return NextResponse.json({ isAdmin })
   } catch (error) {
     return NextResponse.json({ isAdmin: false })
   }
