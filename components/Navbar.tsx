@@ -216,6 +216,16 @@ export default function Navbar() {
                   </Link>
                 )
               })}
+              {isAdmin && (
+                <Link
+                  href="/admin"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-lg transition-colors bg-brand/15 text-navy"
+                >
+                  <Shield className="w-4 h-4" />
+                  <span>Admin</span>
+                </Link>
+              )}
             </div>
           </motion.div>
         )}
