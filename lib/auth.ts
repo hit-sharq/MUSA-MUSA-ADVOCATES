@@ -5,7 +5,10 @@ export async function isAdmin() {
 
   if (!userId) return false
 
-  const adminIds = process.env.ADMIN_USER_IDS?.split(",") || []
+  const adminIds = (process.env.ADMIN_USER_IDS ?? "")
+    .split(",")
+    .map((id) => id.trim())
+    .filter(Boolean)
   return adminIds.includes(userId)
 }
 

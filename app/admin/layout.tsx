@@ -23,7 +23,10 @@ export default async function AdminLayout({
     redirect("/sign-in")
   }
 
-  const adminIds = process.env.ADMIN_USER_IDS?.split(",") || []
+  const adminIds = (process.env.ADMIN_USER_IDS ?? "")
+    .split(",")
+    .map((id) => id.trim())
+    .filter(Boolean)
   if (!adminIds.includes(userId)) {
     redirect("/")
   }
