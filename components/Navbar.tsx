@@ -6,7 +6,7 @@ import { useUser, SignInButton, UserButton } from "@clerk/nextjs"
 import { usePathname } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import SearchBar from "./SearchBar"
-import { Menu, X, Home, Briefcase, Users, Image, FileText, Building2, Phone } from "lucide-react"
+import { Menu, X, Shield, Home, Briefcase, Users, Image, FileText, Building2, Phone } from "lucide-react"
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
