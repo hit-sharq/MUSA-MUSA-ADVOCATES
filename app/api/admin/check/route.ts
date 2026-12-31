@@ -6,7 +6,7 @@ export async function GET() {
     const { userId } = await auth()
 
     if (!userId) {
-      return NextResponse.json({ isAdmin: false, userId: null })
+      return NextResponse.json({ isAdmin: false })
     }
 
     const adminIds = (process.env.ADMIN_USER_IDS ?? "")
@@ -15,14 +15,9 @@ export async function GET() {
       .filter(Boolean)
     const isAdmin = adminIds.includes(userId)
 
-    return NextResponse.json({ isAdmin, userId, hasAdminEnv: adminIds.length > 0 })
+    return NextResponse.json({ isAdmin })
   } catch (error) {
     console.error("[admin/check] error:", error)
-    return NextResponse.json({
-      isAdmin: false,
-      userId: null,
-      hasAdminEnv: false,
-      error: error instanceof Error ? error.message : String(error),
-    })
+    return NextResponse.json({ isAdmin: false })
   }
 }
